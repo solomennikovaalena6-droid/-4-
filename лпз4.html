@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Небоскрёб переменных</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f2f2f2;
+}
+
+.building{
+background:linear-gradient(90deg,#4a4a4a,#8a8a8a);
+padding:20px;
+border-radius:10px;
+color:white;
+margin:20px;
+width:250px;
+}
+
+.floor{
+border-bottom:2px solid gold;
+padding:5px;
+margin:2px;
+background:rgba(255,255,255,0.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Конструктор небоскрёба</h2>
+
+<div id="buildingContainer"></div>
+
+<script>
+
+/////////////////////////
+// ЭТАП 1
+/////////////////////////
+
+var buildingName = "Башня знаний";
+
+let floors = 0;
+
+const constructionYear = 2024;
+
+let height = 120;
+
+let wallMaterial = "бетон";
+
+let hasParking = true;
+
+
+/////////////////////////
+// ЭТАП 2
+/////////////////////////
+
+console.log(typeof buildingName);
+console.log(typeof floors);
+console.log(typeof constructionYear);
+console.log(typeof height);
+console.log(typeof wallMaterial);
+console.log(typeof hasParking);
+
+
+/////////////////////////
+// объект материалов
+/////////////////////////
+
+const buildingMaterials = {
+
+brick:500,
+concrete:1000,
+glass:800,
+lighting:true
+
+};
+
+console.log(buildingMaterials);
+
+
+/////////////////////////
+// ЭТАП 3 prompt
+/////////////////////////
+
+floors = Number(prompt("Сколько этажей будет?",10));
+
+let complexName = prompt("Название жилого комплекса");
+
+let apartmentsPerFloor = Number(prompt("Квартир на этаже?"));
+
+let finishYear = Number(prompt("Год окончания строительства"));
+
+let fitnessCenter = prompt("Будет фитнес центр? (да/нет)");
+
+fitnessCenter = fitnessCenter === "да";
+
+
+/////////////////////////
+// ЭТАП 4 шаблонные строки
+/////////////////////////
+
+const buildingDescription = `
+
+ОТЧЕТ О СТРОИТЕЛЬСТВЕ
+
+Название: ${buildingName}
+Комплекс: ${complexName}
+Этажей: ${floors}
+Квартир на этаже: ${apartmentsPerFloor}
+Материал: ${wallMaterial}
+Год постройки: ${constructionYear}
+Парковка: ${hasParking ? "есть" : "нет"}
+Фитнес центр: ${fitnessCenter ? "есть" : "нет"}
+
+`;
+
+console.log(buildingDescription);
+
+
+/////////////////////////
+// ЭТАП 5 преобразование типов
+/////////////////////////
+
+console.log("В здании " + floors + " этажей");
+
+let floorsString1 = String(floors);
+let floorsString2 = floors + "";
+let floorsString3 = floors.toString();
+
+let year = "2024";
+
+let yearNumber1 = Number(year);
+let yearNumber2 = +year;
+let yearNumber3 = parseInt(year);
+
+console.log("5" + 3);
+console.log("5" - 3);
+console.log("5" * "3");
+console.log("пять" * 2);
+
+
+/////////////////////////
+// ЭТАП 6 визуализация
+/////////////////////////
+
+function buildVisualization(){
+
+let container = document.getElementById("buildingContainer");
+
+let building = document.createElement("div");
+
+building.className = "building";
+
+for(let i=floors;i>=1;i--){
+
+let floor = document.createElement("div");
+
+floor.className = "floor";
+
+if(i % 2 === 0){
+floor.innerText = "Этаж " + i + " 🪟 окна";
+}
+else{
+floor.innerText = "Этаж " + i + " 🚪 двери";
+}
+
+building.appendChild(floor);
+
+}
+
+container.appendChild(building);
+
+}
+
+buildVisualization();
+
+</script>
+
+</body>
+</html>
